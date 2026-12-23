@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kaderanalyse Rückrunde 26/27</title>
-<meta name="description" content="Kaderanalyse für die Rückrunde 26/27: Spieler, Form, Preis-Leistung, Marktwert-Trends, Sleeper, Torhüter und Spielplan-Stärke.">
+<meta name="description" content="Kaderanalyse für die Rückrunde 26/27: Bundesliga-Spieler mit Kickbase-Punkten, Form, Preis-Leistung, Marktwert-Trends, Urteil, Spielplan und Vergleich.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{color-scheme:dark;--bg:#0c0c0e;--panel:#17171a;--panel2:#202025;--line:#2c2c33;--tx:#f2f2f4;--mut:#9a9aa5;--acc:#ff7a1a;--acc2:#ffb067;--good:#3ecf72;--bad:#ff5a5f;--warn:#f5c542;--r:10px}
@@ -89,7 +89,67 @@ textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border
 .note{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:12px 0;color:var(--mut)}
 .note b{color:var(--tx)}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px}
-@media(max-width:900px){.wrap{grid-template-columns:1fr}nav.side{position:static;height:auto;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px}nav.side button{width:auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent}nav.side button.on{border-bottom-color:var(--acc)}.grid2{grid-template-columns:1fr}.search{margin-left:0;flex:1}}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}nav.side{position:static;height:auto;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px}nav.side button{width:auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent}nav.side button.on{border-bottom-color:var(--acc)}.grid2{grid-template-columns:minmax(0,1fr)}.search{margin-left:0;flex:1}}
+.vd{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:10px}
+.vtop{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.vtag{padding:5px 16px;border-radius:8px;font-weight:800;font-size:17px;color:#111}
+.vcols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vcols>div{background:var(--panel);border-radius:8px;padding:8px 10px}
+.vcols small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;margin-bottom:3px}
+.vt{margin:0}
+.wch{display:flex;gap:6px;flex-wrap:wrap}
+.chip.warn{background:#3a1d1e;border-color:#6b2a2d;color:#ffb3b5}
+.chip.info{background:#1d2b3a;border-color:#2a4a6b;color:#b3d4ff}
+.tc{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:700;color:#111;white-space:nowrap}
+.opp div.k3{outline:2px solid var(--acc)}
+.cmpb{background:none;border:0;padding:2px 4px;font-size:15px;color:var(--mut)}
+.cmpb.on{color:#6cb4ff}
+.cmpbar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:2px solid var(--acc);padding:10px 16px;display:flex;gap:10px;align-items:center;z-index:8;flex-wrap:wrap}
+.cmpbar[hidden]{display:none}
+.cmpt{min-width:0;width:100%}
+.cmpt td.best{background:#16301f;color:#9be3b4;font-weight:700}
+.cmpt th.l{cursor:default;white-space:normal;min-width:92px;max-width:130px;position:sticky;left:0;background:var(--panel);z-index:2}
+.cmpt td{min-width:92px}
+.minib{display:flex;gap:2px;align-items:flex-end;height:44px;justify-content:center}
+.minib i{display:block;width:6px;background:var(--acc);border-radius:2px 2px 0 0;min-height:2px}
+.minib i.no{background:var(--line)}
+details.fd>summary{cursor:pointer;color:var(--mut);padding:6px 2px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+details.fd[open]>summary{margin-bottom:4px}
+.tut h3{margin:18px 0 6px;color:var(--acc);font-size:14px}
+.tut p,.tut li{max-width:90ch}
+.tut ul{margin:4px 0 8px;padding-left:20px}
+.tut table{min-width:0;width:auto;margin:6px 0 10px}
+.tut td,.tut th{text-align:left;white-space:normal;cursor:default}
+.tut .toc{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tut .toc a{color:var(--tx);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:3px 10px;text-decoration:none;font-size:12px}
+@media(max-width:700px){
+ body{font-size:15px}
+ header{padding:8px 10px;gap:8px}
+ header h1{font-size:13px;width:100%}
+ .tabs{overflow-x:auto;flex-wrap:nowrap;max-width:100%;padding-bottom:2px}
+ .tab{white-space:nowrap;padding:8px 10px}
+ .search{min-width:0;flex:1;margin-left:0}
+ main{padding:10px}
+ .filters{padding:8px;gap:8px 10px}
+ .f select,.f input[type=number]{min-height:36px}
+ button{min-height:34px}
+ .star,.eye,.cmpb{min-width:32px;min-height:34px}
+ .rk,th.rkh{display:none}
+ td.stk,th.stk{position:sticky;left:0;background:var(--bg);z-index:2;box-shadow:2px 0 0 var(--line)}
+ th.stk{z-index:4;background:var(--panel)}
+ tr.row:hover td.stk{background:var(--panel)}
+ dialog{width:100vw;max-width:100vw;max-height:100vh;height:100vh;border-radius:0}
+ .db{max-height:calc(100vh - 80px);padding:12px}
+ .dh{padding:10px 12px;gap:10px}
+ .dh h2{font-size:17px}
+ .kpis{grid-template-columns:1fr 1fr}
+ .vcols{grid-template-columns:1fr 1fr}
+ .vtag{font-size:15px}
+ .bars{height:120px}
+ .weights{grid-template-columns:1fr 1fr}
+ .cmpbar{padding:8px 10px}
+ .cmpt td,.cmpt th{padding:6px 6px;font-size:12px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -98,12 +158,13 @@ textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border
   <h1>Kaderanalyse · Rückrunde 26/27</h1>
   <div class="tabs" id="tabs"></div>
   <input class="search" id="q" type="search" placeholder="Spieler oder Verein suchen …" aria-label="Suche">
-  <span id="save">lädt …</span>
+  <span id="stand" class="mu" style="font-size:12px"></span><span id="save">lädt …</span>
 </header>
 <div class="wrap">
   <nav class="side" id="side" aria-label="Kategorien"></nav>
   <main id="main"></main>
 </div>
+<div id="cmpbar" class="cmpbar" hidden></div>
 <dialog id="dlg"></dialog>
 <dialog id="dlg2"></dialog>
 
@@ -127,7 +188,7 @@ const WK=[['prog','Prognose'],['form','Form'],['pl','Preis-Leistung'],['mv','Mar
 const PRESETS={Standard:{prog:35,form:20,pl:15,mv:15,sch:15},Sicher:{prog:45,form:20,pl:10,mv:5,sch:20},Trading:{prog:15,form:15,pl:10,mv:45,sch:15},Sleeper:{prog:25,form:20,pl:35,mv:10,sch:10}};
 let D=null,P=[],byKey={};
 let S={fav:[],hid:[],notes:{},face:{},lists:{},w:{...PRESETS.Standard}};
-let U={tab:'spieler',cat:'kauf',q:'',sort:null,dir:-1,fw:5,sw:5,pos:'',clubs:[],mvmin:0,mvmax:70,sp:0,stat:'',minG:0,minA:0,easy:false,onlyFav:false,showHid:false,listTab:'fav'};
+let U={tab:'spieler',cat:'kauf',q:'',sort:null,dir:-1,fw:5,sw:5,pos:'',clubs:[],mvmin:0,mvmax:70,sp:0,stat:'',minG:0,minA:0,easy:false,onlyFav:false,showHid:false,listTab:'fav',lcat:'kauf',cmp:[],pw:10,ps:'k5',fOpen:null};
 const $=(s,e=document)=>e.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fm=v=>v==null?'–':(Math.abs(v)<10e6?(v/1e6).toFixed(2):(v/1e6).toFixed(1)).replace('.',',')+' Mio';
@@ -165,13 +226,103 @@ function compute(){
     p.pm=p.base*p.avail*(1-.06*cd5[p.c]);
     p.p5=p.pm*5;p.p20=p.base*p.avail*(1-.06*cd20[p.c])*20;
     p.outl=played.length>3&&Math.max(...played)>2*med&&Math.max(...played)>=150;
+    p.cd20=cd20[p.c];p.capAvg=cap;p.med=med;
   }
   const el=P.filter(p=>p.games>=1);
   const val={prog:p=>p.pm,form:p=>p.form??0,pl:p=>p.pl,mv:p=>(p.mvp??0)+(p.t7==='r'?3:p.t7==='f'?-3:0),sch:p=>p.sched};
   for(const [k] of WK){const r=pctRank(P.map(val[k]));P.forEach((p,i)=>p['r_'+k]=r[i])}
-  scoreAll();
+  scoreAll();verdicts();
 }
 function scoreAll(){const tw=WK.reduce((a,[k])=>a+S.w[k],0)||1;for(const p of P)p.score=WK.reduce((a,[k])=>a+S.w[k]*p['r_'+k],0)/tw}
+
+/* ---------- Urteil ---------- */
+const KW=3;
+const KT=['Schwach','Neutral','Gut','Heiß'],LT=['Schwach','Unsicher','Solide','Stammkraft'];
+const KTC=['#ff7b7b','#c9c9d1','#3ecf72','#ff8a3d'],LTC=['#ff7b7b','#f5c542','#9be3b4','#3ecf72'];
+const FZ={kaufen:{l:'Kaufen',c:'#3ecf72',r:7},kurz:{l:'Kurzfristig kaufen',c:'#ff9b3d',r:6},lang:{l:'Langfristig kaufen',c:'#8fe0ad',r:5},trade:{l:'Trading',c:'#6cb4ff',r:4},warte:{l:'Abwarten',c:'#f5c542',r:3},beob:{l:'Beobachten',c:'#c9c9d1',r:2},nicht:{l:'Eher nicht',c:'#ffa07a',r:1},weg:{l:'Finger weg',c:'#ff5a5f',r:0}};
+const STN={Injured:'verletzt',Rehab:'Reha',Stricken:'krank','Red card':'gesperrt','Yellow-red card':'gesperrt','5th yellow card':'gesperrt'};
+const stN=s=>s?(STN[s]||s):'fit';
+const fixD=(o,h)=>D.rating[o]+(h==='A'?.25:-.25);
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const qt=(a,f)=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.min(s.length-1,Math.floor(f*s.length))]:0};
+const tcs=(l,c,fg)=>`<span class="tc" style="background:${c};${fg?'color:'+fg:''}">${l}</span>`;
+const ktc=p=>p.tS<0?tcs('Ausfall','#8a2f33','#fff'):tcs(KT[p.tS],KTC[p.tS]);
+const ltc=p=>tcs(LT[p.tL],LTC[p.tL]);
+const fzc=p=>tcs(FZ[p.fz].l,FZ[p.fz].c);
+function schWord(d){return d<-.3?'leicht':d<0?'eher leicht':d<.3?'mittel':'schwer'}
+let CUT={};
+/* Das Urteil ist unabhängig von Reglern und Zeitfenstern: feste Form der letzten 5 Spieltage, Schwellen je Position. */
+function verdicts(){
+  const cdK={},cdR={},cdN={};
+  for(const c in D.fixtures){const fx=D.fixtures[c].map(x=>fixD(x.o,x.h));cdK[c]=avg(fx.slice(0,KW));cdR[c]=avg(fx.slice(KW));cdN[c]=avg(fx.slice(KW,KW+7))}
+  for(const p of P){
+    const f5=p.form5==null?p.capAvg:Math.min(p.form5,p.med>0?2*p.med:p.form5);
+    p.baseS=.35*p.capAvg+.65*f5;p.baseL=.7*p.capAvg+.3*f5;
+    p.cdK=cdK[p.c];p.cdR=cdR[p.c];p.cdN=cdN[p.c];
+    p.eFx=D.fixtures[p.c].slice(0,5).map(x=>({x,e:p.baseS*p.avail*(1-.1*fixD(x.o,x.h))}));
+    p.vS=p.baseS*p.avail*(1-.1*p.cdK);
+    p.vL=p.baseL*p.avail*(1-.06*p.cd20);
+  }
+  CUT={};
+  for(const pos of ['GK','DEF','MID','FWD']){
+    const pool=P.filter(p=>p.p===pos&&p.games>=4&&p.sp>=2&&!p.st);
+    const vs=pool.map(p=>p.vS),vl=pool.map(p=>p.vL),pl=P.filter(p=>p.p===pos&&p.games>=6).map(p=>p.pl);
+    CUT[pos]={hot:qt(vs,.9),good:qt(vs,.7),neu:qt(vs,.35),top:qt(vl,.75),mid:qt(vl,.4),low:qt(vl,.25),pl20:qt(pl,.2),pl80:qt(pl,.8)};
+  }
+  for(const p of P){
+    const c=CUT[p.p];
+    let ts;
+    if(p.st||p.sp===0)ts=-1;
+    else{ts=p.vS>=c.hot?3:p.vS>=c.good?2:p.vS>=c.neu?1:0;if(ts===3&&(p.sp<3||p.games<4))ts=2;if(p.games<3&&ts>1)ts=1}
+    const ok=p.sp>=2&&p.games>=6&&!p.st,rel=p.sp>=3&&p.games>=10&&!p.st;
+    let tl;
+    const vLu=p.st?p.baseL*(1-.06*p.cd20):p.vL;
+    if(vLu>=c.top)tl=rel?3:ok?2:1;else if(vLu>=c.mid)tl=ok?2:1;else tl=0;
+    const trade=p.t7==='r'&&p.mvp!=null&&p.mvp>=15&&p.d24>0;
+    const priceBad=p.games>=6&&p.mv>=5e6&&p.pl<c.pl20;
+    const back=!!p.st&&p.ppg>=60&&p.games>=3;
+    let f;
+    if(p.sp===0&&!back)f='weg';
+    else if(p.st&&!back)f='weg';
+    else if(back)f='warte';
+    else if(p.games<4)f='beob';
+    else if(ts>=2&&tl>=3)f='kaufen';
+    else if(ts>=2&&tl===2)f=p.cdR>p.cdK+.3?'kurz':'kaufen';
+    else if(ts>=2)f='kurz';
+    else if(tl>=2)f=p.cdK>p.cdN+.2?'warte':'lang';
+    else if(trade)f='trade';
+    else if(tl===0&&p.vL<c.low&&ts<=1)f='weg';
+    else if(tl===0&&ts===0)f='nicht';
+    else if(priceBad&&ts<=1)f='nicht';
+    else f='beob';
+    p.tS=ts;p.tL=tl;p.fz=f;
+    const roles=[];
+    if(trade)roles.push('Trading-Potenzial');
+    if(p.mv<10e6&&p.games>=4&&(p.ppg>=60||(p.formOK&&p.form>=70))&&p.sp>=1)roles.push('Sleeper');
+    if(p.formOK&&p.formD!=null&&p.formD>=25&&p.games>=4)roles.push('Formspieler');
+    if(p.games>=6&&p.ppg>=50&&p.pl>=c.pl80)roles.push('Preis-Leistungs-Tipp');
+    if(back)roles.push('Rückkehrer');
+    if(p.cd20<-.2)roles.push('Leichter Spielplan');
+    p.roles=(f==='weg'||f==='nicht')?[]:roles;
+    const w=[];
+    if(p.st)w.push(stN(p.st)+(p.fit?` (${p.fit})`:''));
+    else if(p.sp<=2)w.push('Startchance unsicher: '+SPN[p.sp]);
+    if(p.games<6)w.push(`Wenige Einsätze (${p.games}/14)`);
+    if(p.outl)w.push('Ausreißer im Schnitt');
+    if(p.mvp!=null&&p.mvp>=60)w.push(`Schon stark gestiegen (${pc(p.mvp)} in 3 Monaten)`);
+    if(p.mvp!=null&&p.mvp<=-20)w.push(`Marktwert fällt (${pc(p.mvp)} in 3 Monaten)`);
+    if(p.cdK>.3&&ts<=1)w.push('Schwere nächste Gegner');
+    if(priceBad)w.push('Preis-Leistung unterdurchschnittlich');
+    p.warn=w;
+    const sc=(p.games>=10?2:p.games>=6?1:0)+(p.sp>=3?2:p.sp===2?1:0)+(p.outl?0:1)+(p.st?0:1);
+    p.sure=sc>=5?'hoch':sc>=3?'mittel':'niedrig';
+    const opp=p.eFx.slice(0,KW).map(o=>`${o.x.o} (${o.x.h==='H'?'Heim':'Auswärts'})`).join(', ');
+    const kS=ts<0?(f==='weg'?'':(p.st?'Fällt aktuell aus.':'Spielt laut Kickbase nicht.')):`Kurzfrist: ${KT[ts]}. Erwartet Ø ${f0(p.vS)} Punkte pro Spiel gegen ${opp}.`;
+    const lS=`Langfrist: ${LT[tl]}. Schnitt ${f0(p.ppg)}, ${SPN[p.sp]}, ${p.games}/14 Einsätze, Programm der Rückrunde ${schWord(p.cd20)}.`;
+    const cc={kaufen:'Passt kurz- und langfristig.',kurz:tl>=2?'Die nächsten Spiele sind leichter als der Rest der Rückrunde: eher für die nächsten 2 bis 3 Spiele holen und danach wieder abgeben.':'Gerade stark, über die ganze Rückrunde aber kein sicherer Stammspieler: eher für die nächsten 2 bis 3 Spiele holen und danach wieder abgeben.',lang:'Über die Rückrunde stark, der Start ist aber unspektakulär: eher dauerhaft einplanen als kurzfristig jagen.',trade:'Der Marktwert steigt gerade: eher zum Weiterverkaufen interessant als wegen der Punkte.',warte:back?'Fällt aktuell aus, ist aber stark, wenn er zurückkommt: Rückkehr abwarten.':'Stark über die Rückrunde, die nächsten Gegner sind aber schwer: später kaufen.',beob:p.games<4?'Zu wenige Einsätze für ein sicheres Urteil: beobachten.':'Kein klares Signal: beobachten.',nicht:'Das Potenzial reicht für den Preis und die Aussichten nicht.',weg:p.st?'Fällt aus und es gibt keinen Grund zu warten.':p.sp===0?'Spielt laut Kickbase nicht.':'Im Vergleich zu den anderen auf seiner Position kurz- und langfristig schwach.'}[f];
+    p.why=[cc,kS,lS].filter(Boolean).join(' ');
+  }
+}
 
 /* ---------- Spalten ---------- */
 const C={
@@ -195,7 +346,10 @@ const C={
  sch:{k:'sch',l:'Spielplan',f:p=>p.sched,h:p=>schChip(p.dS)},
  ret:{k:'ret',l:'Rückkehr (Pressebericht)',f:p=>p.rt?1:0,h:p=>p.rt?`<span title="${esc(p.rt.i)}">${esc(p.rt.e)}</span> <span class=mu>(${esc(p.rt.q)})</span>`:'<span class=mu>–</span>'},
  cs:{k:'cs',l:'Clean Sheets',f:p=>p.cs,h:p=>p.cs==null?'–':p.cs},
- sta:{k:'sta',l:'Startelf',f:p=>p.sta,h:p=>p.sta??'–'}
+ sta:{k:'sta',l:'Startelf',f:p=>p.sta,h:p=>p.sta??'–'},
+ kf:{k:'kf',l:'Kurzfrist',t:'Nächste 3 Spiele: Heiß, Gut, Neutral, Schwach oder Ausfall',f:p=>p.tS,h:ktc},
+ lf:{k:'lf',l:'Langfrist',t:'Ganze Rückrunde: Stammkraft, Solide, Unsicher oder Schwach',f:p=>p.tL,h:ltc},
+ urt:{k:'urt',l:'Urteil',t:'Gesamturteil aus Kurz- und Langfrist',f:p=>FZ[p.fz].r,h:fzc}
 };
 const COLS={
  kauf:['score','prog','form','pl','mvp','sch','ppg','mv','sp'],
@@ -208,6 +362,7 @@ const COLS={
  plan:['sch','ppg','form','prog','mv','sp'],
  gk:['tot','g','cs','ppg','pl','form','sch','mv','sp']
 };
+for(const k in COLS){const i=COLS[k].indexOf('sp');COLS[k].splice(i<0?COLS[k].length:i,0,'kf','lf')}
 const DEFSORT={kauf:'score',ges:'tot',form:'form',pl:'pl',mv:'mvp',sleep:'ppg',ret:'ppg',plan:'sch',gk:'ppg'};
 function statChip(p){if(!p.st)return '<span class="chip up">fit</span>';const n={Injured:'verletzt',Rehab:'Reha',Stricken:'krank','Red card':'gesperrt','Yellow-red card':'gesperrt','5th yellow card':'gesperrt'}[p.st]||p.st;return `<span class="chip dn" title="${esc(p.fit)}">${n}</span>`}
 function statGroup(p){return !p.st?'fit':p.st==='Injured'||p.st==='Rehab'?'verletzt':p.st==='Stricken'?'krank':'gesperrt'}
@@ -222,7 +377,7 @@ function cond(id,p){switch(id){
  case 'plan':return p.games>=4&&p.ppg>=55&&p.sp>=1;
  case 'gk':return p.p==='GK'&&p.games>=3;
  default:return p.games>=1}}
-function passFilters(p){
+function passFilters(p,list){
  if(U.pos&&p.p!==U.pos)return false;
  if(U.clubs.length&&!U.clubs.includes(p.c))return false;
  if(p.mvM<U.mvmin||p.mvM>U.mvmax)return false;
@@ -230,8 +385,8 @@ function passFilters(p){
  if(U.stat&&statGroup(p)!==U.stat)return false;
  if(p.games<U.minG||p.ppg<U.minA)return false;
  if(U.easy&&!(p.dS<0))return false;
- if(U.onlyFav&&!S.fav.includes(p.k))return false;
- if(!U.showHid&&S.hid.includes(p.k))return false;
+ if(!list&&U.onlyFav&&!S.fav.includes(p.k))return false;
+ if(!list&&!U.showHid&&S.hid.includes(p.k))return false;
  if(U.q){const q=U.q.toLowerCase();if(!(p.n.toLowerCase().includes(q)||p.c.toLowerCase().includes(q)||D.clubs[p.c].code.toLowerCase()===q))return false}
  return true}
 
@@ -241,20 +396,24 @@ function face(p,s=40){const i=S.face[p.k]??p.f,F=D.faces,col=i%F.cols,row=Math.f
  return `<span class="av" style="--rc:${k.c1};--bc:${k.c1}33;width:${s}px;height:${s}px;background-image:url(faces.webp);background-size:${F.cols*s}px ${rows*s}px;background-position:-${col*s}px -${row*s}px"></span>`}
 function faceIdx(i,s=56){const F=D.faces,col=i%F.cols,row=Math.floor(i/F.cols),rows=Math.ceil(F.n/F.cols);return `<span class="av" style="width:${s}px;height:${s}px;display:block;background-image:url(faces.webp);background-size:${F.cols*s}px ${rows*s}px;background-position:-${col*s}px -${row*s}px"></span>`}
 function plCell(p){return `<div class="pl">${face(p)}<div><b>${esc(p.n)} ${p.outl?'<span class=chip title="Ein Spiel liegt weit über dem Rest (Ausreißer)">Ausreißer</span>':''}</b><small>${badge(p.c,16)} ${esc(p.c)} · <span class="pos ${p.p}">${POSN[p.p]}</span></small></div></div>`}
-function actions(p){return `<button class="star ${S.fav.includes(p.k)?'on':''}" data-a="fav" data-k="${esc(p.k)}" title="Favorit">★</button><button class="eye ${S.hid.includes(p.k)?'on':''}" data-a="hid" data-k="${esc(p.k)}" title="Ausblenden / wieder einblenden">${S.hid.includes(p.k)?'🚫':'👁'}</button>`}
+function actions(p){return `<button class="star ${S.fav.includes(p.k)?'on':''}" data-a="fav" data-k="${esc(p.k)}" title="Favorit">★</button><button class="eye ${S.hid.includes(p.k)?'on':''}" data-a="hid" data-k="${esc(p.k)}" title="Ausblenden / wieder einblenden">${S.hid.includes(p.k)?'🚫':'👁'}</button><button class="cmpb ${U.cmp.includes(p.k)?'on':''}" data-a="cmp" data-k="${esc(p.k)}" title="Zum Vergleich hinzufügen (bis zu 3 Spieler)">⇄</button>`}
 
 /* ---------- Ansichten ---------- */
 function render(){
-  const tabs=[['spieler','Spieler'],['plan','Spielplan & Tabelle'],['listen','Meine Listen']];
+  const nb=CH?P.filter(p=>p.ch&&S.fav.includes(p.k)&&chgText(p)).length:0;
+  const tabs=[['spieler','Spieler'],['plan','Spielplan & Tabelle'],['listen','Meine Listen'],['chg','Änderungen'+(nb?` (${nb})`:'')],['tut','Anleitung']];
   $('#tabs').innerHTML=tabs.map(([i,n])=>`<button class="tab ${U.tab===i?'on':''}" data-tab="${i}">${n}</button>`).join('');
   $('#side').style.display=U.tab==='spieler'?'':'none';
   document.querySelector('.wrap').style.gridTemplateColumns=U.tab==='spieler'?'':'1fr';
   $('#side').innerHTML=CATS.map(c=>`<button class="${U.cat===c.id?'on':''}" data-cat="${c.id}">${c.n}</button>`).join('');
-  if(U.tab==='spieler')viewPlayers();else if(U.tab==='plan')viewPlan();else viewLists();
+  if(U.tab==='spieler')viewPlayers();else if(U.tab==='plan')viewPlan();else if(U.tab==='chg')viewChanges();else if(U.tab==='tut')viewTut();else viewLists();
+  updateCmp();
 }
-function filtersHTML(){
+function nFilt(){return [U.pos,U.clubs.length,U.mvmin>0,U.mvmax<70,U.sp>0,U.stat,U.minG>0,U.minA>0,U.easy].filter(Boolean).length}
+function filtersHTML(list){
   const cl=Object.keys(D.clubs).sort();
-  return `<div class="filters">
+  const n=nFilt(),open=U.fOpen==null?innerWidth>700:U.fOpen;
+  return `<details class="fd" ${open?'open':''}><summary>Filter${n?` (${n} aktiv)`:''}</summary><div class="filters">
   <label class="f">Position<select data-f="pos"><option value="">alle</option>${['GK','DEF','MID','FWD'].map(x=>`<option value="${x}" ${U.pos===x?'selected':''}>${POSN[x]}</option>`).join('')}</select></label>
   <details class="dd f"><summary>Verein${U.clubs.length?` (${U.clubs.length})`:''}</summary><div class="box">${cl.map(c=>`<label><input type="checkbox" data-club="${esc(c)}" ${U.clubs.includes(c)?'checked':''}>${esc(c)}</label>`).join('')}<button data-a="clubsclear" style="grid-column:1/-1">Zurücksetzen</button></div></details>
   <label class="f">Marktwert von (Mio)<input type="number" min="0" max="70" step="0.5" value="${U.mvmin}" data-f="mvmin"></label>
@@ -266,10 +425,10 @@ function filtersHTML(){
   <label class="f">Zeitfenster Form<select data-f="fw">${[3,5,8,14].map(x=>`<option value="${x}" ${U.fw===x?'selected':''}>letzte ${x}</option>`).join('')}</select></label>
   <label class="f">Zeitfenster Spielplan<select data-f="sw">${[3,5,8,10].map(x=>`<option value="${x}" ${U.sw===x?'selected':''}>nächste ${x}</option>`).join('')}</select></label>
   <label class="f chk"><input type="checkbox" data-f="easy" ${U.easy?'checked':''}>Spielplan leicht</label>
-  <label class="f chk"><input type="checkbox" data-f="onlyFav" ${U.onlyFav?'checked':''}>nur Favoriten</label>
-  <label class="f chk"><input type="checkbox" data-f="showHid" ${U.showHid?'checked':''}>Ausgeblendete zeigen</label>
-  <button data-a="reset">Filter zurücksetzen</button></div>`}
-function weightsHTML(){return `<div class="weights"><div class="presets"><span class="mu">Gewichtung:</span>${Object.keys(PRESETS).map(n=>`<button data-preset="${n}">${n}</button>`).join('')}</div>${WK.map(([k,n])=>`<label>${n}: <b id="wv_${k}">${S.w[k]}</b> %<input type="range" min="0" max="100" value="${S.w[k]}" data-w="${k}"></label>`).join('')}</div>`}
+  ${list?'':`<label class="f chk"><input type="checkbox" data-f="onlyFav" ${U.onlyFav?'checked':''}>nur Favoriten</label>
+  <label class="f chk"><input type="checkbox" data-f="showHid" ${U.showHid?'checked':''}>Ausgeblendete zeigen</label>`}
+  <button data-a="reset">Filter zurücksetzen</button></div></details>`}
+function weightsHTML(){return `<details class="fd" ${innerWidth>700?'open':''}><summary>Gewichtung</summary><div class="weights"><div class="presets"><span class="mu">Gewichtung:</span>${Object.keys(PRESETS).map(n=>`<button data-preset="${n}">${n}</button>`).join('')}</div>${WK.map(([k,n])=>`<label>${n}: <b id="wv_${k}">${S.w[k]}</b> %<input type="range" min="0" max="100" value="${S.w[k]}" data-w="${k}"></label>`).join('')}</div></details>`}
 let curRows=[],curCols=[];
 function viewPlayers(){
   const cat=CATS.find(c=>c.id===U.cat);
@@ -288,51 +447,172 @@ function table(){
   rows.sort((a,b)=>{const x=sc.f(a),y=sc.f(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return U.dir<0?y-x:x-y});
   curRows=rows;curCols=cols;
   $('#tbl').innerHTML=`<div class="count">${rows.length} Spieler · Klick auf Spaltenkopf sortiert · Klick auf Spieler öffnet die Detailkarte <button data-a="copy" style="margin-left:8px">Tabelle kopieren</button></div>
-  <div class="tw"><table><thead><tr><th>#</th><th class="l">Spieler</th>${cols.map(c=>`<th class="${sortKey===c.k?'on':''}" data-sort="${c.k}">${c.l}${sortKey===c.k?(U.dir<0?' ▼':' ▲'):''}</th>`).join('')}<th></th></tr></thead><tbody>${rows.slice(0,300).map((p,i)=>`<tr class="row" data-k="${esc(p.k)}"><td class="rk">${i+1}</td><td class="l">${plCell(p)}</td>${cols.map(c=>`<td>${c.h(p)}</td>`).join('')}<td>${actions(p)}</td></tr>`).join('')}</tbody></table></div>`;
+  <div class="tw"><table><thead><tr><th class="rkh">#</th><th class="l stk">Spieler</th>${cols.map(c=>`<th class="${sortKey===c.k?'on':''}" data-sort="${c.k}" title="${esc(c.t||'')}">${c.l}${sortKey===c.k?(U.dir<0?' ▼':' ▲'):''}</th>`).join('')}<th></th></tr></thead><tbody>${rows.slice(0,400).map((p,i)=>`<tr class="row" data-k="${esc(p.k)}"><td class="rk">${i+1}</td><td class="l stk">${plCell(p)}</td>${cols.map(c=>`<td>${c.h(p)}</td>`).join('')}<td>${actions(p)}</td></tr>`).join('')}</tbody></table></div>`;
 }
+const cmpFn=sc=>(a,b)=>{const x=sc.f(a),y=sc.f(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return U.dir<0?y-x:x-y};
+const rt=()=>U.tab==='listen'?listTable():table();
+const curCat=()=>U.tab==='listen'?U.lcat:U.cat;
 function viewPlan(){
   const clubs=Object.keys(D.clubs);
-  const nm=10,mds=D.fixtures[clubs[0]].slice(0,nm).map(x=>x.md);
+  const nm=U.pw;
+  const mds=D.fixtures[clubs[0]].slice(0,nm).map(x=>x.md);
   const dr=c=>({k:clubDiff(c,5),l:clubDiff(c,20),m:clubDiff(c,10)});
-  const rows=clubs.map(c=>({c,...dr(c)})).sort((a,b)=>a.k-b.k);
+  const kf={k5:r=>r.k,m10:r=>r.m,l20:r=>r.l};
+  const rows=clubs.map(c=>({c,...dr(c)}));
+  if(U.ps==='n')rows.sort((a,b)=>a.c.localeCompare(b.c,'de'));else rows.sort((a,b)=>kf[U.ps](a)-kf[U.ps](b));
   const dc=d=>d<-.6?'#3ecf72':d<-.2?'#9be3b4':d<.2?'#f5c542':d<.6?'#ff9b6b':'#ff6b6b';
   const tb=D.table;
+  const psn={k5:'nächste 5',m10:'nächste 10',l20:'ganze Rückrunde',n:'Verein A–Z'}[U.ps];
   $('#main').dataset.shell='x';
   $('#main').innerHTML=`<h2>Spielplan & Tabelle</h2><p class="desc">Wie schwer ist das Programm jedes Vereins in den nächsten Wochen und über die ganze Rückrunde?</p>
   <div class="note"><b>Regel:</b> Die Stärke eines Vereins ergibt sich aus der Tabelle nach 14 Spieltagen: 60 % Punkte pro Spiel, 40 % Tordifferenz pro Spiel (jeweils z-Wert). Die Schwierigkeit eines Spiels ist die Stärke des Gegners, +0,25 bei Auswärtsspielen, −0,25 bei Heimspielen. <b>Negativ = leichtes Programm.</b> Jeder Spieler übernimmt den Wert seines Vereins. Die Stärke wird nach jedem Spieltag mit der neuen Tabelle neu berechnet.</div>
   <div class="grid2"><div><h3 style="margin-bottom:8px">Tabelle (nach 14 Spielen)</h3><div class="tw"><table style="min-width:0"><thead><tr><th>#</th><th class="l">Verein</th><th>Pkt</th><th>TD</th><th>Stärke</th></tr></thead><tbody>${tb.map((t,i)=>`<tr class="row" data-club="${esc(t.c)}"><td class="rk">${i+1}</td><td class="l"><span class="pl">${badge(t.c,22)} ${esc(t.c)}</span></td><td>${t.p}</td><td>${t.gd>0?'+':''}${t.gd}</td><td>${f1(D.rating[t.c]).replace(/^(\d)/,'+$1')}</td></tr>`).join('')}</tbody></table></div></div>
-  <div><h3 style="margin-bottom:8px">Programm Spieltag ${mds[0]}–${mds[mds.length-1]} (sortiert nach nächsten 5)</h3><div class="tw"><table style="min-width:0"><thead><tr><th class="l">Verein</th>${mds.map(m=>`<th>${m}</th>`).join('')}<th>Ø 5</th><th>Ø 10</th><th>Ø 20</th></tr></thead><tbody>${rows.map(r=>`<tr class="row" data-club="${esc(r.c)}"><td class="l"><span class="pl">${badge(r.c,22)} ${esc(r.c)}</span></td>${D.fixtures[r.c].slice(0,nm).map(x=>{const d=D.rating[x.o]+(x.h==='A'?.25:-.25);return `<td style="padding:3px"><div class="cell" style="background:${dc(d)}" title="${esc(x.d)}: ${esc(x.o)} (${x.h==='H'?'Heim':'Auswärts'})">${D.clubs[x.o].code}${x.h==='A'?'*':''}</div></td>`}).join('')}<td>${f1(r.k)}</td><td>${f1(r.m)}</td><td>${f1(r.l)}</td></tr>`).join('')}</tbody></table></div><p class="mu" style="font-size:12px">* Auswärtsspiel. Grün = leicht, rot = schwer. Klick auf einen Verein zeigt Kader und den ganzen Spielplan.</p></div></div>`;
+  <div><h3 style="margin-bottom:8px">Programm Spieltag ${mds[0]}–${mds[mds.length-1]} (sortiert: ${psn})</h3>
+  <div class="filters" style="margin-bottom:8px"><label class="f">Anzahl Spieltage<select data-f="pw">${[5,10,20].map(x=>`<option value="${x}" ${U.pw===x?'selected':''}>${x}</option>`).join('')}</select></label><label class="f">Sortierung<select data-f="ps">${[['k5','nächste 5 (leichteste zuerst)'],['m10','nächste 10'],['l20','ganze Rückrunde'],['n','Verein A–Z']].map(([v,n])=>`<option value="${v}" ${U.ps===v?'selected':''}>${n}</option>`).join('')}</select></label></div>
+  <div class="tw"><table style="min-width:0"><thead><tr><th class="l">Verein</th>${mds.map(m=>`<th>${m}</th>`).join('')}<th>Ø 5</th><th>Ø 10</th><th>Ø 20</th></tr></thead><tbody>${rows.map(r=>`<tr class="row" data-club="${esc(r.c)}"><td class="l"><span class="pl">${badge(r.c,22)} ${esc(r.c)}</span></td>${D.fixtures[r.c].slice(0,nm).map(x=>{const d=fixD(x.o,x.h);return `<td style="padding:3px"><div class="cell" style="background:${dc(d)}" title="${esc(x.d)}: ${esc(x.o)} (${x.h==='H'?'Heim':'Auswärts'})">${D.clubs[x.o].code}${x.h==='A'?'*':''}</div></td>`}).join('')}<td>${f1(r.k)}</td><td>${f1(r.m)}</td><td>${f1(r.l)}</td></tr>`).join('')}</tbody></table></div><p class="mu" style="font-size:12px">* Auswärtsspiel. <span style="color:#3ecf72">■</span> leicht · <span style="color:#f5c542">■</span> mittel · <span style="color:#ff6b6b">■</span> schwer. Ø-Werte: negativ = leichtes Programm. Klick auf einen Verein zeigt Kader und den ganzen Spielplan.</p></div></div>`;
 }
+function listKeys(){return U.listTab==='fav'?S.fav:U.listTab==='hid'?S.hid:(S.lists[U.listTab.slice(2)]||[])}
 function viewLists(){
   $('#main').dataset.shell='x';
   const tabs=[['fav','★ Favoriten'],...Object.keys(S.lists).map(n=>['l:'+n,n]),['hid','🚫 Ausgeblendet']];
   if(!tabs.some(t=>t[0]===U.listTab))U.listTab='fav';
-  let keys=U.listTab==='fav'?S.fav:U.listTab==='hid'?S.hid:(S.lists[U.listTab.slice(2)]||[]);
-  const ps=keys.map(k=>byKey[k]).filter(Boolean);
-  const cols=[C.ppg,C.form,C.mv,C.sp,C.st,C.sch];
-  $('#main').innerHTML=`<h2>Meine Listen</h2><p class="desc">Favoriten, eigene Listen und ausgeblendete Spieler. Alles wird gespeichert.</p>
+  $('#main').innerHTML=`<h2>Meine Listen</h2><p class="desc">Favoriten, eigene Listen und ausgeblendete Spieler. Alles wird gespeichert. Filter und Kategorie gelten auch hier.</p>
   <div class="tabs" style="margin-bottom:10px">${tabs.map(([i,n])=>`<button class="tab ${U.listTab===i?'on':''}" data-lt="${esc(i)}">${esc(n)}</button>`).join('')}<button data-a="newlist">+ neue Liste</button>${U.listTab.startsWith('l:')?'<button data-a="dellist">Liste löschen</button>':''}</div>
-  <div class="tw"><table><thead><tr><th class="l">Spieler</th>${cols.map(c=>`<th>${c.l}</th>`).join('')}<th>Notiz</th><th></th></tr></thead><tbody>${ps.map(p=>`<tr class="row" data-k="${esc(p.k)}"><td class="l">${plCell(p)}</td>${cols.map(c=>`<td>${c.h(p)}</td>`).join('')}<td class="l mu" style="max-width:200px;overflow:hidden;text-overflow:ellipsis">${esc(S.notes[p.k]||'')}</td><td>${actions(p)}${U.listTab.startsWith('l:')?`<button data-a="rmlist" data-k="${esc(p.k)}">entfernen</button>`:''}</td></tr>`).join('')||`<tr><td colspan="9" class="l mu">Noch leer.</td></tr>`}</tbody></table></div>`;
+  <label class="f" style="margin:6px 0;max-width:340px">Ansicht (Kategorie)<select data-f="lcat">${CATS.map(c=>`<option value="${c.id}" ${U.lcat===c.id?'selected':''}>${esc(c.n)}</option>`).join('')}</select></label>
+  <p class="mu" style="font-size:12px;margin:0 0 8px">Die Kategorie ändert nur Spalten und Sortierung. Alle Spieler der Liste bleiben sichtbar, außer ein Filter schließt sie aus.</p>
+  ${filtersHTML(true)}<div id="ltbl"></div>`;
+  listTable();
+}
+function listTable(){
+  const cols=[C.urt,...COLS[U.lcat].map(k=>C[k])];
+  const sortKey=U.sort||DEFSORT[U.lcat];
+  const sc=C[sortKey]||cols[0];
+  const all=listKeys().map(k=>byKey[k]).filter(Boolean);
+  const rows=all.filter(p=>passFilters(p,true));
+  rows.sort(cmpFn(sc));
+  curRows=rows;curCols=cols;
+  const own=U.listTab.startsWith('l:');
+  $('#ltbl').innerHTML=`<div class="count">${rows.length} von ${all.length} Spielern${rows.length<all.length?' (Filter aktiv)':''} · Klick auf Spaltenkopf sortiert <button data-a="copy" style="margin-left:8px">Liste kopieren</button></div>
+  <div class="tw"><table><thead><tr><th class="l stk">Spieler</th>${cols.map(c=>`<th class="${sortKey===c.k?'on':''}" data-sort="${c.k}" title="${esc(c.t||'')}">${c.l}${sortKey===c.k?(U.dir<0?' ▼':' ▲'):''}</th>`).join('')}<th>Notiz</th><th></th></tr></thead><tbody>${rows.map(p=>`<tr class="row" data-k="${esc(p.k)}"><td class="l stk">${plCell(p)}</td>${cols.map(c=>`<td>${c.h(p)}</td>`).join('')}<td class="l mu" style="max-width:200px;overflow:hidden;text-overflow:ellipsis">${esc(S.notes[p.k]||'')}</td><td>${actions(p)}${own?`<button data-a="rmlist" data-k="${esc(p.k)}">entfernen</button>`:''}</td></tr>`).join('')||`<tr><td colspan="${cols.length+3}" class="l mu">${all.length?'Kein Spieler passt zu den Filtern.':'Noch leer.'}</td></tr>`}</tbody></table></div>`;
+}
+
+/* ---------- Änderungen seit dem letzten Update ---------- */
+let CH=null;
+function computeChanges(){
+  CH=null;P.forEach(p=>p.ch=null);
+  if(!D.prev||!D.prev.p)return;
+  const pv=D.prev.p,out={neu:[],weg:[]},cur=new Set();
+  for(const p of P){cur.add(p.k);const o=pv[p.k];if(!o){out.neu.push(p);continue}
+    const c={};
+    if(o.mv!=null&&p.mv!=null&&o.mv!==p.mv){c.mv=p.mv-o.mv;c.mvp=(p.mv/o.mv-1)*100}
+    if((o.st||'')!==(p.st||''))c.st=[o.st||'',p.st||''];
+    if(o.sp!==p.sp)c.sp=[o.sp,p.sp];
+    if(o.tot!==p.tot)c.tot=p.tot-o.tot;
+    p.ch=Object.keys(c).length?c:null}
+  for(const k in pv)if(!cur.has(k))out.weg.push(k);
+  CH=out;
+}
+function chgText(p){const c=p.ch;if(!c)return '';const t=[];
+  if(c.mv!=null)t.push(`Marktwert ${c.mv>0?'+':''}${f0(c.mv/1000)} T (${pc(c.mvp)})`);
+  if(c.st)t.push(`Status: ${stN(c.st[0])} → ${stN(c.st[1])}`);
+  if(c.sp)t.push(`Startchance: ${SPN[c.sp[0]]??'?'} → ${SPN[c.sp[1]]??'?'}`);
+  if(c.tot)t.push(`Punkte ${c.tot>0?'+':''}${c.tot}`);
+  return t.join(' · ')}
+function chgTable(ps,empty){
+  if(!ps.length)return `<p class="mu">${empty}</p>`;
+  return `<div class="tw"><table style="min-width:0"><tbody>${ps.map(p=>`<tr class="row" data-k="${esc(p.k)}"><td class="l stk">${plCell(p)}</td><td class="l" style="white-space:normal">${esc(chgText(p))}</td><td>${fzc(p)}</td><td>${actions(p)}</td></tr>`).join('')}</tbody></table></div>`}
+function viewChanges(){
+  const m=$('#main');m.dataset.shell='x';
+  if(!CH){m.innerHTML=`<h2>Änderungen seit dem letzten Update</h2><div class="note"><b>Noch kein Vergleich möglich.</b> ${esc(D.built||'')} ist der Ausgangsstand. Nach dem nächsten Update steht hier, was sich verändert hat: Marktwerte, Verletzungen, Startchancen und neue Punkte. Deine Favoriten stehen zuerst.</div>`;return}
+  const ch=P.filter(p=>p.ch&&chgText(p));
+  const favs=ch.filter(p=>S.fav.includes(p.k));
+  const up=ch.filter(p=>p.ch.mv>0).sort((a,b)=>b.ch.mv-a.ch.mv).slice(0,10);
+  const dn=ch.filter(p=>p.ch.mv<0).sort((a,b)=>a.ch.mv-b.ch.mv).slice(0,10);
+  const out=ch.filter(p=>p.ch.st&&p.ch.st[1]&&!p.ch.st[0]);
+  const back=ch.filter(p=>p.ch.st&&!p.ch.st[1]&&p.ch.st[0]);
+  const spU=ch.filter(p=>p.ch.sp&&p.ch.sp[1]>p.ch.sp[0]).sort((a,b)=>b.score-a.score).slice(0,15);
+  const spD=ch.filter(p=>p.ch.sp&&p.ch.sp[1]<p.ch.sp[0]).sort((a,b)=>b.score-a.score).slice(0,15);
+  m.innerHTML=`<h2>Änderungen seit dem letzten Update</h2><p class="desc">Vergleich: ${esc(D.prev.date||'letzter Stand')} → ${esc(D.built||'jetzt')}. ${ch.length} Spieler mit Änderungen.</p>
+  <h3 style="margin:14px 0 6px">Deine Favoriten</h3>${chgTable(favs,S.fav.length?`Keine Änderungen bei deinen ${S.fav.length} Favoriten.`:'Du hast noch keine Favoriten. Mit dem Stern in der Tabelle legst du welche an.')}
+  <h3 style="margin:14px 0 6px">Marktwert: größte Gewinner</h3>${chgTable(up,'Keine Gewinner.')}
+  <h3 style="margin:14px 0 6px">Marktwert: größte Verlierer</h3>${chgTable(dn,'Keine Verlierer.')}
+  <h3 style="margin:14px 0 6px">Neu verletzt, krank oder gesperrt</h3>${chgTable(out,'Keine neuen Ausfälle.')}
+  <h3 style="margin:14px 0 6px">Wieder fit</h3>${chgTable(back,'Niemand ist wieder fit geworden.')}
+  <h3 style="margin:14px 0 6px">Startchance gestiegen</h3>${chgTable(spU,'Keine Änderungen.')}
+  <h3 style="margin:14px 0 6px">Startchance gefallen</h3>${chgTable(spD,'Keine Änderungen.')}
+  ${CH.neu.length||CH.weg.length?`<h3 style="margin:14px 0 6px">Datensatz</h3><p class="mu">Neu dabei: ${esc(CH.neu.map(p=>p.n).join(', ')||'–')}. Nicht mehr dabei: ${esc(CH.weg.map(k=>k.split('|')[1]).join(', ')||'–')}.</p>`:''}`;
+}
+
+/* ---------- Vergleich ---------- */
+function syncCmpBtns(){document.querySelectorAll('[data-a=cmp]').forEach(b=>b.classList.toggle('on',U.cmp.includes(b.dataset.k)))}
+function updateCmp(){
+  const b=$('#cmpbar');if(!b)return;
+  if(!U.cmp.length){b.hidden=true;b.innerHTML='';document.body.style.paddingBottom='';return}
+  b.hidden=false;document.body.style.paddingBottom='64px';
+  b.innerHTML=`<b>Vergleich (${U.cmp.length}/3):</b> ${U.cmp.map(k=>`<span class="chip">${esc(byKey[k].n)} <button data-a="cmp" data-k="${esc(k)}" style="padding:0 6px;border:0;background:none" aria-label="entfernen">✕</button></span>`).join(' ')}<button class="pri" data-a="cmpopen" ${U.cmp.length<2?'disabled':''}>Vergleichen</button><button data-a="cmpclear">Leeren</button>${U.cmp.length<2?'<span class="mu">Wähle noch einen Spieler mit ⇄.</span>':''}`;
+}
+function toggleCmp(k){
+  const i=U.cmp.indexOf(k);
+  if(i>=0)U.cmp.splice(i,1);else{if(U.cmp.length>=3){setStatus('Vergleich: höchstens 3 Spieler');return}U.cmp.push(k)}
+  updateCmp();syncCmpBtns();
+}
+function miniBars(p,mx){return `<div class="minib">${p.pts.map(v=>`<i class="${v==null?'no':''}" style="height:${v==null?4:Math.max(3,v/mx*42)}px" title="${v==null?'nicht eingesetzt':v+' Punkte'}"></i>`).join('')}</div>`}
+function openCmp(){
+  const ps=U.cmp.map(k=>byKey[k]).filter(Boolean);if(ps.length<2)return;
+  const mx=Math.max(...ps.flatMap(p=>p.pts.filter(v=>v!=null)),1);
+  const rows=[
+   ['Urteil',fzc,p=>FZ[p.fz].r],
+   ['Kurzfristig (nächste 3 Spiele)',ktc,p=>p.tS],
+   ['Langfristig (Rückrunde)',ltc,p=>p.tL],
+   ['Erwartet je Spiel (nächste 3)',p=>f0(p.vS),p=>p.vS],
+   ['Sicherheit der Einschätzung',p=>p.sure,p=>({hoch:3,mittel:2,niedrig:1})[p.sure]],
+   ['Gesamtpunkte',p=>f0(p.tot),p=>p.tot],
+   ['Einsätze',p=>p.games+'/14',p=>p.games],
+   ['Ø Punkte',p=>f0(p.ppg),p=>p.ppg],
+   ['Form (letzte 5)',p=>p.form5==null?'–':f0(p.form5),p=>p.form5],
+   ['Punkte je Mio',p=>f1(p.pl),p=>p.pl],
+   ['Marktwert',p=>fm(p.mv),null],
+   ['Marktwert 3 Monate',p=>p.mvp==null?'–':pc(p.mvp),null],
+   ['Startchance',p=>SPN[p.sp],p=>p.sp],
+   ['Status',statChip,p=>p.st?0:1],
+   ['Spielplan (nächste 5)',p=>schChip(clubDiff(p.c,5)),p=>-clubDiff(p.c,5)],
+   ['Nächste 3 Gegner, erwartete Punkte',p=>p.eFx.slice(0,3).map(o=>`${badge(o.x.o,16)} ${f0(o.e)}`).join('<br>'),null],
+   ['Punkte je Spieltag',p=>miniBars(p,mx),null]
+  ];
+  const body=rows.map(([l,h,v])=>{
+    let best=[];if(v){const vals=ps.map(v);const nums=vals.filter(x=>x!=null&&!isNaN(x));if(nums.length>1){const m=Math.max(...nums);if(nums.some(x=>x!==m))best=vals.map(x=>x===m)}}
+    return `<tr><th class="l">${l}</th>${ps.map((p,i)=>`<td class="${best[i]?'best':''}" style="text-align:center">${h(p)}</td>`).join('')}</tr>`}).join('');
+  $('#dlg2').innerHTML=`<div class="dh"><h2>Spieler-Vergleich</h2><div style="flex:1"></div><button data-a="close2">✕</button></div><div class="db"><div class="tw"><table class="cmpt"><thead><tr><th class="l"></th>${ps.map(p=>`<th style="text-align:center;cursor:default"><button data-a="cmpplayer" data-k="${esc(p.k)}" style="border:0;background:none;display:grid;gap:4px;justify-items:center;margin:0 auto">${face(p,56)}<b style="color:var(--tx);text-transform:none;font-size:14px">${esc(p.n)}</b><span class="mu" style="text-transform:none">${esc(p.c)} · ${POSN[p.p]}</span></button></th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div><p class="mu" style="font-size:12px;margin:0">Grün = bester Wert in der Zeile. Bei Marktwert wird nichts hervorgehoben, weil „besser“ vom Budget abhängt. Klick auf einen Namen öffnet das Profil.</p></div>`;
+  $('#dlg2').showModal();
 }
 
 /* ---------- Detailkarte ---------- */
+function verdictHTML(p){
+  const F=FZ[p.fz];
+  const chips=[...p.roles.map(r=>`<span class="chip info">${esc(r)}</span>`),...p.warn.map(w=>`<span class="chip warn">${esc(w)}</span>`)].join('');
+  return `<div class="vd"><div class="vtop"><span class="vtag" style="background:${F.c}">${F.l}</span><span class="mu">Sicherheit der Einschätzung: <b style="color:var(--tx)">${p.sure}</b></span></div>
+  <div class="vcols"><div><small>Kurzfristig · nächste 3 Spiele</small><b>${ktc(p)}</b></div><div><small>Langfristig · Rückrunde</small><b>${ltc(p)}</b></div></div>
+  <p class="vt">${esc(p.why)}</p>${chips?`<div class="wch">${chips}</div>`:''}
+  <p class="mu" style="margin:0;font-size:11px">Regel-Einschätzung aus den Hinrunden-Zahlen und dem Spielplan, keine Vorhersage. Verletzungen, Trainerwechsel und Wintertransfers sind nicht eingerechnet. Das Urteil hängt nicht von den Reglern ab.</p></div>`}
+function chgNote(p){const t=chgText(p);return t?`<div class="note" style="margin:0"><b>Seit dem letzten Update:</b> ${esc(t)}</div>`:''}
 function openPlayer(k){
   const p=byKey[k];if(!p)return;
   const max=Math.max(...p.pts.filter(v=>v!=null),1);
   const med=median(p.pts.filter(v=>v!=null));
-  const fx=D.fixtures[p.c].slice(0,5);
   const kp=[['Gesamtpunkte',f0(p.tot)],['Einsätze',p.games+'/14'],['Ø Punkte',f0(p.ppg)],['Form (letzte 5)',p.form5==null?'–':f0(p.form5)],['Pkt je Mio',f1(p.pl)],['Prognose 5 / 20',f0(p.p5)+' / '+f0(p.p20)],['Marktwert',fm(p.mv)],['Ø Minuten',f0(p.avgmin)],['Startchance',SPN[p.sp]],['Kaufwertung',f0(p.score)]];
   const lists=Object.keys(S.lists);
   $('#dlg').innerHTML=`<div class="dh">${face(p,64)}<div style="flex:1"><h2>${esc(p.n)}</h2><div>${badge(p.c,20)} ${esc(p.c)} · <span class="pos ${p.p}">${POSN[p.p]}</span> · ${statChip(p)}</div></div>${actions(p)}<button data-a="close" aria-label="Schließen">✕</button></div>
   <div class="db">
+   ${verdictHTML(p)}
+   ${chgNote(p)}
    <div class="kpis">${kp.map(([a,b])=>`<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
    <div><h3 style="font-size:12px;margin-bottom:6px">Punkte je Spieltag (Minuten darunter)</h3><div class="bars">${p.pts.map((v,i)=>`<div class="bc" title="Spieltag ${i+1}: ${v==null?'nicht eingesetzt':v+' Punkte'}, ${p.mn[i]} Min">${v==null?'':`<span>${v}</span>`}<i class="${v==null?'no':v>2*med&&v>=150?'out':''}" style="height:${v==null?100:Math.max(2,v/Math.max(max,1)*110)}%;${v==null?'height:12px':''}"></i><span>${p.mn[i]||'–'}'</span><span>${i+1}</span></div>`).join('')}</div>${p.outl?'<p class="mu" style="font-size:12px">Schraffierte Säule: Ausreißer, weit über dem Median. Die Prognose kappt solche Spiele.</p>':''}</div>
    <div class="kpis"><div class="kpi"><small>Marktwert vor 3 Monaten</small><b>${fm(p.m3)}</b></div><div class="kpi"><small>Heute</small><b>${fm(p.mv)}</b></div><div class="kpi"><small>Veränderung</small><b>${p.mvp==null?'–':pc(p.mvp)}</b></div><div class="kpi"><small>24 Std / 7 Tage</small><b>${dsgn(Math.round(p.d24/1000),' T')} ${C.t7.h(p)}</b></div></div>
-   <div><h3 style="font-size:12px;margin-bottom:6px">Nächste Gegner (Spielplan ${schChip(p.dS)})</h3><div class="opp">${fx.map(x=>{const d=D.rating[x.o]+(x.h==='A'?.25:-.25);return `<div>${badge(x.o,24)}<span>${esc(x.o)}</span><span class="mu">${x.h==='H'?'Heim':'Auswärts'} · ${esc(x.d)}</span>${schChip(d)}</div>`}).join('')}</div></div>
+   <div><h3 style="font-size:12px;margin-bottom:6px">Nächste Gegner und erwartete Punkte (Spielplan ${schChip(p.dS)})</h3><div class="opp">${p.eFx.map((o,i)=>{const x=o.x,d=fixD(x.o,x.h);return `<div class="${i<KW?'k3':''}">${badge(x.o,24)}<span>${esc(x.o)}</span><span class="mu">${x.h==='H'?'Heim':'Auswärts'} · ${esc(x.d)}</span>${schChip(d)}<b>≈ ${f0(o.e)} Pkt</b></div>`}).join('')}</div><p class="mu" style="font-size:12px;margin:6px 0 0">Orange umrandet = die 3 Spiele der Kurzfrist-Einschätzung. „≈ Pkt“ ist eine Schätzung aus Form, Saisonschnitt, Startchance und Gegnerstärke.</p></div>
    ${p.rt?`<div class="note" style="margin:0"><b>Rückkehr:</b> ${esc(p.rt.e)} <span class=mu>(Sicherheit: ${esc(p.rt.q)})</span><br>${esc(p.rt.i)}</div>`:''}
    ${p.fit?`<div class="mu">App-Angabe: ${esc(p.fit)}</div>`:''}
    <div><h3 style="font-size:12px;margin-bottom:6px">Notiz</h3><textarea id="note" placeholder="Eigene Notiz …">${esc(S.notes[p.k]||'')}</textarea></div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button data-a="facepick" data-k="${esc(p.k)}">Bild ändern</button>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button data-a="facepick" data-k="${esc(p.k)}">Bild ändern</button><button data-a="cmp" data-k="${esc(p.k)}" class="cmpb ${U.cmp.includes(p.k)?'on':''}" style="font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 10px">⇄ Zum Vergleich</button>
      ${lists.length?`<select id="addlist"><option value="">zu Liste hinzufügen …</option>${lists.map(n=>`<option>${esc(n)}</option>`).join('')}</select>`:'<span class=mu>Eigene Listen legst du unter „Meine Listen“ an.</span>'}</div>
   </div>`;
   $('#dlg').dataset.k=k;
@@ -351,6 +631,67 @@ function facePick(k){
   $('#dlg2').showModal();
 }
 
+
+/* ---------- Anleitung ---------- */
+function viewTut(){
+  const m=$('#main');m.dataset.shell='x';
+  m.innerHTML=`<div class="tut"><h2>Anleitung</h2>
+  <p class="desc">Kurz erklärt, was die Seite kann und wie du sie benutzt. Die Seite ist eine Entscheidungshilfe für die Rückrunde. Sie rechnet nur mit den Zahlen aus Kickbase und dem Spielplan und hat keine Verbindung zu deinem Kickbase-Konto. Du kannst damit nichts bieten oder verändern.</p>
+  <div class="toc"><a href="#t1">Überblick</a><a href="#t2">Kategorien</a><a href="#t3">Tabelle</a><a href="#t4">Filter</a><a href="#t5">Gewichtung</a><a href="#t6">Spielerprofil</a><a href="#t7">Urteil</a><a href="#t8">Vergleich</a><a href="#t9">Spielplan</a><a href="#t10">Meine Listen</a><a href="#t11">Änderungen</a><a href="#t12">Speichern</a><a href="#t13">Grenzen</a></div>
+
+  <h3 id="t1">1. Überblick</h3>
+  <ul><li><b>Spieler:</b> die Haupttabelle mit 9 Kategorien links.</li><li><b>Spielplan & Tabelle:</b> wie schwer das Programm jedes Vereins ist.</li><li><b>Meine Listen:</b> Favoriten, eigene Listen, Ausgeblendete.</li><li><b>Änderungen:</b> was sich seit dem letzten Update verändert hat.</li><li><b>Anleitung:</b> diese Seite.</li></ul>
+  <p>Oben findest du die Suche (Spieler oder Verein). Der Stand der Daten steht neben dem Titel.</p>
+
+  <h3 id="t2">2. Die 9 Kategorien</h3>
+  <ul>${CATS.map(c=>`<li><b>${esc(c.n.slice(2))}:</b> ${esc(c.d)}</li>`).join('')}</ul>
+  <p><b>Prognose</b> heißt: erwartete Punkte der nächsten 5 oder aller 20 Spieltage. Sie entsteht aus der Grundstärke (halb Saisonschnitt, halb aktuelle Form), der Wahrscheinlichkeit, dass der Spieler spielt, und der Stärke der Gegner.</p>
+
+  <h3 id="t3">3. Die Tabelle bedienen</h3>
+  <ul><li>Ein Klick auf eine <b>Spaltenüberschrift</b> sortiert, ein zweiter Klick dreht die Richtung um.</li><li>Ein Klick auf eine <b>Zeile</b> öffnet das Spielerprofil.</li><li><b>★</b> setzt einen Favoriten. <b>👁</b> blendet den Spieler aus, bis du ihn wieder einblendest. <b>⇄</b> legt ihn in den Vergleich.</li><li><b>Tabelle kopieren</b> legt die sichtbare Tabelle in die Zwischenablage, zum Einfügen in Excel oder Notizen.</li><li><b>Kurzfrist</b> und <b>Langfrist</b> stehen in jeder Kategorie als Spalten. Sie gehören zum Urteil (Abschnitt 7) und sind kein Filter.</li></ul>
+
+  <h3 id="t4">4. Filter</h3>
+  <p>Die Filter gelten in jeder Kategorie und lassen sich kombinieren: Position, Verein (mehrere), Marktwert von/bis in Mio, Startchance ab, Status (gesund, verletzt, krank, gesperrt), Mindest-Einsätze, Mindest-Schnitt, „Spielplan leicht“, „nur Favoriten“ und „Ausgeblendete zeigen“. <b>Zeitfenster Form</b> (letzte 3, 5, 8 oder 14 Spieltage) und <b>Zeitfenster Spielplan</b> (nächste 3, 5, 8 oder 10) bestimmen, womit Form und Spielplan gerechnet werden. Auf dem Handy sind die Filter eingeklappt, ein Tipp auf „Filter“ öffnet sie.</p>
+
+  <h3 id="t5">5. Gewichtung der Kaufempfehlung</h3>
+  <p>In der Kategorie „Kaufempfehlung“ stellst du mit den Reglern ein, was dir wichtig ist: Prognose, Form, Preis-Leistung, Marktwert-Trend und Spielplan. Die Voreinstellungen: <b>Standard</b>, <b>Sicher</b> (Prognose, Form, Spielplan), <b>Trading</b> (Marktwert-Trend stark) und <b>Sleeper</b> (Preis-Leistung stark). Die Regler ändern nur die Rangliste, nicht das Urteil im Profil.</p>
+
+  <h3 id="t6">6. Das Spielerprofil</h3>
+  <p>Ein Klick auf einen Spieler öffnet das Profil. Oben steht das <b>Urteil</b>. Darunter findest du Kennzahlen, die Punkte jedes Spieltags (mit Minuten), die Marktwert-Entwicklung, die nächsten Gegner mit den <b>erwarteten Punkten pro Spiel</b>, Rückkehr-Angaben bei Verletzten, ein Feld für deine <b>Notiz</b>, <b>Bild ändern</b>, den Knopf <b>⇄ Zum Vergleich</b> und das Hinzufügen zu einer eigenen Liste.</p>
+
+  <h3 id="t7">7. Das Urteil</h3>
+  <p>Jeder Spieler bekommt eine <b>Kurzfrist</b>- und eine <b>Langfrist</b>-Einschätzung und daraus ein <b>Urteil</b> mit einem Satz Begründung. Dazu kommen blaue Rollen-Etiketten (zum Beispiel Sleeper, Formspieler) und rote Warnungen (zum Beispiel „Schon stark gestiegen“). Die „Sicherheit“ sagt, wie belastbar die Einschätzung ist (viele Einsätze, sichere Startchance, gesund).</p>
+  <table><thead><tr><th>Urteil</th><th>Bedeutung</th></tr></thead><tbody>
+  <tr><td>${tcs('Kaufen','#3ecf72')}</td><td>Kurz- und langfristig gut: starker Spieler, der sicher spielt.</td></tr>
+  <tr><td>${tcs('Kurzfristig kaufen','#ff9b3d')}</td><td>Gerade stark oder mit leichten Gegnern, später aber schwerer: für die nächsten 2 bis 3 Spiele holen und danach wieder abgeben.</td></tr>
+  <tr><td>${tcs('Langfristig kaufen','#8fe0ad')}</td><td>Über die Rückrunde stark, der Start ist aber unspektakulär: dauerhaft einplanen.</td></tr>
+  <tr><td>${tcs('Trading','#6cb4ff')}</td><td>Marktwert steigt gerade: eher zum Weiterverkaufen als wegen der Punkte.</td></tr>
+  <tr><td>${tcs('Abwarten','#f5c542')}</td><td>Stark, aber verletzt oder mit schwerem Start-Programm: später kaufen.</td></tr>
+  <tr><td>${tcs('Beobachten','#c9c9d1')}</td><td>Kein klares Signal oder zu wenige Einsätze.</td></tr>
+  <tr><td>${tcs('Eher nicht','#ffa07a')}</td><td>Potenzial reicht für den Preis nicht.</td></tr>
+  <tr><td>${tcs('Finger weg','#ff5a5f')}</td><td>Fällt aus, spielt nicht oder ist deutlich zu schwach.</td></tr></tbody></table>
+  <p><b>Kurzfrist</b> (nächste 3 Spiele): ${KT.map((n,i)=>tcs(n,KTC[i])).join(' ')} oder ${tcs('Ausfall','#8a2f33','#fff')}. Sie zählt vor allem Form, Startchance und die drei konkreten Gegner. <b>Langfrist</b> (Rückrunde): ${LT.map((n,i)=>tcs(n,LTC[i])).join(' ')}. Sie zählt vor allem den Saisonschnitt, die Sicherheit des Einsatzes und den ganzen Spielplan. Gerechnet wird je Position, weil Torhüter, Abwehr, Mittelfeld und Sturm verschieden viele Punkte holen.</p>
+  <p class="mu">Das Urteil ist eine Regel-Einschätzung aus den Zahlen der Hinrunde, keine Vorhersage. Verletzungen, Trainerwechsel und Wintertransfers kann es nicht kennen.</p>
+
+  <h3 id="t8">8. Vergleich</h3>
+  <p>Mit <b>⇄</b> (Tabelle oder Profil) wählst du 2 oder 3 Spieler. Unten erscheint eine Leiste mit „Vergleichen“. Das Fenster zeigt Urteil, Kennzahlen, Gegner und Punkte je Spieltag nebeneinander. Grün markiert den besten Wert einer Zeile.</p>
+
+  <h3 id="t9">9. Spielplan & Tabelle</h3>
+  <p>Links die Tabelle nach 14 Spielen, rechts das Programm jedes Vereins als Farbtafel (grün = leicht, rot = schwer, * = Auswärts). Du kannst 5, 10 oder 20 Spieltage anzeigen und nach den nächsten 5, den nächsten 10, der ganzen Rückrunde oder nach dem Alphabet sortieren. Ein Klick auf einen Verein zeigt Kader und alle 20 Spiele. Die Stärke eines Vereins wird aus Punkten und Tordifferenz berechnet und nach jedem Spieltag neu bestimmt.</p>
+
+  <h3 id="t10">10. Meine Listen</h3>
+  <ul><li><b>Favoriten</b> (★), <b>Ausgeblendet</b> (👁) und eigene Listen (+ neue Liste).</li><li>Auch hier gibt es die <b>Filter</b> und eine <b>Kategorie-Ansicht</b>. Die Kategorie ändert nur die Spalten und die Sortierung. Alle Spieler der Liste bleiben sichtbar. Nur die Filter (zum Beispiel Position oder Verein) blenden Spieler aus, und die Anzeige sagt dir dann „x von y“.</li><li>Notizen siehst du in der Liste in einer eigenen Spalte.</li></ul>
+
+  <h3 id="t11">11. Änderungen</h3>
+  <p>Nach jedem Update zeigt der Reiter „Änderungen“, was sich verändert hat: deine Favoriten zuerst, dann die größten Marktwert-Gewinner und -Verlierer, neue Ausfälle, Rückkehrer und geänderte Startchancen. Im Reiter steht in Klammern, bei wie vielen Favoriten sich etwas getan hat. Beim ersten Stand gibt es noch keinen Vergleich.</p>
+
+  <h3 id="t12">12. Speichern</h3>
+  <p>Favoriten, Ausgeblendete, Listen, Notizen, Bilder und Regler werden <b>im Browser dieses Geräts</b> gespeichert und bleiben nach dem Schließen erhalten. Auf einem anderen Gerät oder in einem anderen Browser beginnst du leer. Löschst du die Browserdaten, sind sie weg. Zum Sichern kannst du Tabellen kopieren.</p>
+
+  <h3 id="t13">13. Grenzen</h3>
+  <ul><li>Alle Zahlen stammen aus dem angegebenen Stand. Marktwerte und Startchancen ändern sich täglich.</li><li>Rückkehr-Angaben stammen aus Presseberichten und sind unsicher.</li><li>Die Gegnerstärke ist ein Wert pro Verein (Punkte und Tordifferenz), noch ohne getrennte Angriffs- und Abwehrstärke.</li><li>Das Urteil ersetzt keine eigene Entscheidung: Budget, Kader und Vereinsregeln kennt die Seite nicht.</li></ul></div>`;
+}
+
 /* ---------- Ereignisse ---------- */
 function toggle(arr,k){const i=arr.indexOf(k);if(i>=0)arr.splice(i,1);else arr.push(k)}
 let tmr;
@@ -360,7 +701,7 @@ document.addEventListener('click',e=>{
   if(!t)return;
   if(t.dataset.tab){U.tab=t.dataset.tab;U.sort=null;return render()}
   if(t.dataset.cat){U.cat=t.dataset.cat;U.sort=null;U.dir=-1;return render()}
-  if(t.dataset.sort){if(U.sort===t.dataset.sort||(!U.sort&&DEFSORT[U.cat]===t.dataset.sort))U.dir*=-1;else{U.sort=t.dataset.sort;U.dir=-1}return table()}
+  if(t.dataset.sort){const cc=curCat();if(U.sort===t.dataset.sort||(!U.sort&&DEFSORT[cc]===t.dataset.sort))U.dir*=-1;else{U.sort=t.dataset.sort;U.dir=-1}return rt()}
   if(t.dataset.lt){U.listTab=t.dataset.lt;return viewLists()}
   if(t.dataset.preset){S.w={...PRESETS[t.dataset.preset]};scoreAll();save();return viewPlayers()}
   if(t.dataset.face!==undefined){S.face[t.dataset.k]=+t.dataset.face;save();$('#dlg2').close();return refresh()}
@@ -370,8 +711,12 @@ document.addEventListener('click',e=>{
     if(a==='hid'){toggle(S.hid,k);save();return refresh()}
     if(a==='close')return $('#dlg').close();
     if(a==='close2')return $('#dlg2').close();
-    if(a==='clubsclear'){U.clubs=[];return viewPlayers()}
-    if(a==='reset'){Object.assign(U,{pos:'',clubs:[],mvmin:0,mvmax:70,sp:0,stat:'',minG:0,minA:0,easy:false,onlyFav:false,showHid:false});return viewPlayers()}
+    if(a==='clubsclear'){U.clubs=[];return U.tab==='listen'?viewLists():viewPlayers()}
+    if(a==='reset'){Object.assign(U,{pos:'',clubs:[],mvmin:0,mvmax:70,sp:0,stat:'',minG:0,minA:0,easy:false,onlyFav:false,showHid:false});return U.tab==='listen'?viewLists():viewPlayers()}
+    if(a==='cmp'){toggleCmp(k);return}
+    if(a==='cmpopen')return openCmp();
+    if(a==='cmpclear'){U.cmp=[];updateCmp();syncCmpBtns();return}
+    if(a==='cmpplayer'){$('#dlg2').close();return openPlayer(k)}
     if(a==='facepick')return facePick(k);
     if(a==='facereset'){delete S.face[k];save();$('#dlg2').close();return refresh()}
     if(a==='copy')return copyTable();
@@ -386,17 +731,20 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.f){const f=t.dataset.f;const v=t.type==='checkbox'?t.checked:t.value;
+    if(f==='lcat'){U.lcat=v;U.sort=null;U.dir=-1;return viewLists()}
+    if(f==='pw'||f==='ps'){U[f]=f==='pw'?+v:v;return viewPlan()}
     if(['mvmin','mvmax','minG','minA'].includes(f))U[f]=+v;else if(['sp','fw','sw'].includes(f))U[f]=+v;else U[f]=v;
     if(f==='fw'||f==='sw')compute();
-    return table()}
-  if(t.dataset.club){toggle(U.clubs,t.dataset.club);const d=$('details.dd');const open=d&&d.open;table();const s=$('details.dd summary');if(s)s.firstChild.textContent='Verein'+(U.clubs.length?` (${U.clubs.length})`:'');return}
+    return rt()}
+  if(t.dataset.club){toggle(U.clubs,t.dataset.club);const d=$('details.dd');const open=d&&d.open;rt();const s=$('details.dd summary');if(s)s.firstChild.textContent='Verein'+(U.clubs.length?` (${U.clubs.length})`:'');return}
   if(t.id==='addlist'&&t.value){const l=S.lists[t.value],k=$('#dlg').dataset.k;if(!l.includes(k))l.push(k);save();t.value='';return}
 });
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset.w){S.w[t.dataset.w]=+t.value;$('#wv_'+t.dataset.w).textContent=t.value;scoreAll();clearTimeout(tmr);tmr=setTimeout(()=>{table();save()},120)}
-  else if(t.id==='q'){U.q=t.value.trim();if(U.tab!=='spieler'){U.tab='spieler'}clearTimeout(tmr);tmr=setTimeout(()=>{if($('#tbl'))table();else render()},120)}
+  else if(t.id==='q'){U.q=t.value.trim();if(U.tab!=='spieler'&&U.tab!=='listen'){U.tab='spieler'}clearTimeout(tmr);tmr=setTimeout(()=>{if(U.tab==='spieler'&&$('#tbl'))table();else if(U.tab==='listen'&&$('#ltbl'))listTable();else render()},120)}
 });
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details.fd'))U.fOpen=e.target.open},true);
 document.addEventListener('focusout',e=>{if(e.target.id==='note'){const k=$('#dlg').dataset.k,v=e.target.value.trim();if((S.notes[k]||'')!==v){if(v)S.notes[k]=v;else delete S.notes[k];save()}}});
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
 $('#dlg2').addEventListener('click',e=>{if(e.target===$('#dlg2'))$('#dlg2').close()});
@@ -429,7 +777,7 @@ async function pump(){
 function merge(o){if(!o)return;for(const k of['fav','hid'])if(Array.isArray(o[k]))S[k]=o[k].filter(x=>byKey[x]);
   if(o.notes)S.notes=o.notes;if(o.face)S.face=o.face;if(o.lists)S.lists=o.lists;if(o.w)S.w={...S.w,...o.w}}
 async function initDb(){
-  db=null;try{if(typeof claude!=='undefined')db=await claude.use('db')}catch(e){db=null}
+  try{db=await claude.use('db')}catch(e){db=null}
   if(!db){setStatus('nur lokal gespeichert');return}
   setStatus('lädt …');
   const timer=setTimeout(()=>setStatus('Datenbank antwortet nicht, lokal gespeichert'),10000);
@@ -445,7 +793,7 @@ async function initDb(){
   try{D=await (await fetch('data.json')).json()}catch(e){$('#main').textContent='Daten konnten nicht geladen werden.';return}
   P=D.players;P.forEach(p=>byKey[p.k]=p);
   try{merge(JSON.parse(localStorage.getItem(LS)||'null'))}catch(e){}
-  compute();render();setStatus('lokal bereit');
+  compute();computeChanges();$('#stand').textContent=D.built||'';render();setStatus('lokal bereit');
   initDb();
 })();
 </script>
